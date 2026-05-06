@@ -236,7 +236,7 @@ class GestorTranslate(
 		translated = TranslatorGoogleApiFree().translate_google_api_free(lang_from='auto', lang_to=lang_to, text=prepared)
 		if prepared.rstrip() == translated.rstrip():
 			self.frame.gestor_settings._lastTranslatedText = prepared
-			if braille.handler._get_enabled():
+			if braille.handler.enabled:
 				braille.handler.message(self.frame.gestor_settings._lastTranslatedText)
 			return prepared
 		else:
@@ -244,12 +244,12 @@ class GestorTranslate(
 				self.frame.gestor_settings.historialOrigen.appendleft(prepared)
 				self.frame.gestor_settings.historialDestino.appendleft(translated)
 				self.frame.gestor_settings._lastTranslatedText = translated
-				if braille.handler._get_enabled():
+				if braille.handler.enabled:
 					braille.handler.message(self.frame.gestor_settings._lastTranslatedText)
 				return translated
 			else:
 				self.frame.gestor_settings._lastTranslatedText = translated
-				if braille.handler._get_enabled():
+				if braille.handler.enabled:
 					braille.handler.message(self.frame.gestor_settings._lastTranslatedText)
 				return translated
 
@@ -410,7 +410,7 @@ Error:
 			self.frame.gestor_settings.historialOrigen.appendleft(temp['origen'])
 			self.frame.gestor_settings.historialDestino.appendleft(temp['destino'])
 			self.frame.gestor_settings._lastTranslatedText = temp['destino']
-			if braille.handler._get_enabled():
+			if braille.handler.enabled:
 				braille.handler.message(self.frame.gestor_settings._lastTranslatedText)
 
 	def mySpeak(self, sequence, *args, **kwargs):
